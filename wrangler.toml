@@ -1,0 +1,16 @@
+# Cloudflare Workers 配置（纯静态单文件页面）
+# 线上已由 deploy.yml / Deploy 按钮接管，这里可供本地 wrangler dev / deploy 使用
+name = "nienie-le-replica"
+compatibility_date = "2026-12-21"
+
+# 本项目是纯静态页面（完整游戏打包在 index.html 里），无需 Worker 脚本，
+# 因此省略 main 字段，仅用 Static Assets 托管。也不需要 nodejs_compat / D1 / Durable Objects / 定时任务。
+
+[assets]
+directory = "./dist"
+html_handling = "auto-trailing-slash"
+
+# 开发服务器配置
+[dev]
+port = 8787
+local_protocol = "http"
